@@ -134,7 +134,7 @@ Risk score decays periodically based on configurable parameters defined in rules
 
 ## Running the Project
 
-python main.py
+python main.py / py main.py
 
 ---
 
