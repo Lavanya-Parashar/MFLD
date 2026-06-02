@@ -1,0 +1,43 @@
+{
+    "multiple_failed_login": {
+        "enabled": true,
+        "event_type": "failed_login",
+        "threshold": 5,
+        "time_window_minutes": 10,
+        "risk_score": 40,
+        "severity": "high"
+    },
+
+    "slow_bruteforce": {
+        "enabled": true,
+        "threshold": 8,
+        "tracking_hours": 6,
+        "risk_score": 30,
+        "severity": "medium"
+    },
+
+    "very_slow_bruteforce": {
+    "enabled": true,
+    "threshold": 15,
+    "tracking_hours": 24,
+    "risk_score": 20,
+    "severity": "low"
+    },
+
+    "velocity_scoring": {
+    "enabled": true,
+    "under_2_min": 40,
+    "under_10_min": 20,
+    "under_60_min": 10,
+    "over_60_min": 5
+    }, 
+
+    "base_failed_login_score": 10,
+
+    "final_alert_threshold": 100,
+
+    "risk_decay": {
+        "enabled": true,
+        "decay_per_hour": 5
+    }
+}

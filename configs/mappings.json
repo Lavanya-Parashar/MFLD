@@ -1,0 +1,9 @@
+{
+    "windows": {
+        "event_id_4625": "failed_login"
+    },
+
+    "linux": {
+        "failed_password": "failed_login"
+    }
+}
