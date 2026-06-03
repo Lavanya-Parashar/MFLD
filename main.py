@@ -6,6 +6,8 @@ from engines.correlation_engine import CorrelationEngine
 from utils.helpers import load_tracker, save_tracker
 from engines.decay_engine import DecayEngine
 from datetime import datetime
+from ingestion.anomaly_converter import AnomalyConverter
+from ingestion.opensearch_writer import OpenSearchWriter
 
 import json
 
@@ -17,6 +19,8 @@ rule_engine = RuleEngine(rules)
 risk_engine = RiskEngine()
 correlation_engine = CorrelationEngine()
 decay_engine = DecayEngine(rules)
+converter = AnomalyConverter()
+opensearch_writer = OpenSearchWriter()
 
 logs = load_csv("data/windowtest_logs.csv")
 
@@ -99,6 +103,8 @@ for log in logs:
         alert["risk_score"] = score
 
         save_alert(alert)
+        anomaly = converter.convert(alert)
+        opensearch_writer.send(anomaly)
 
         print(f"""
             ALERT GENERATED
@@ -120,6 +126,8 @@ for log in logs:
         slow_alert["risk_score"] = score
 
         save_alert(slow_alert)
+        anomaly = converter.convert(slow_alert)
+        opensearch_writer.send(anomaly)
 
         print(f"""
             SLOW BRUTEFORCE ALERT
@@ -141,6 +149,8 @@ for log in logs:
         very_slow_alert["risk_score"] = score
 
         save_alert(very_slow_alert)
+        anomaly = converter.convert(very_slow_alert)
+        opensearch_writer.send(anomaly)
 
         print(f"""
             VERY SLOW BRUTEFORCE ALERT

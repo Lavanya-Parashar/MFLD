@@ -19,7 +19,7 @@ class RiskEngine:
                     "slow_bruteforce": False,
                     "multiple_failed_login": False,
                     "high_risk_alert": False,
-                    "very_slow_brutforce": False
+                    "very_slow_bruteforce": False
                 }
             }
 

@@ -15,7 +15,7 @@
             "slow_bruteforce": false,
             "multiple_failed_login": false,
             "high_risk_alert": false,
-            "very_slow_brutforce": false
+            "very_slow_bruteforce": false
         }
     },
     "192.168.1.20": {
@@ -34,7 +34,7 @@
             "slow_bruteforce": false,
             "multiple_failed_login": false,
             "high_risk_alert": false,
-            "very_slow_brutforce": false
+            "very_slow_bruteforce": false
         }
     },
     "10.0.0.5": {
@@ -58,7 +58,7 @@
             "slow_bruteforce": true,
             "multiple_failed_login": false,
             "high_risk_alert": true,
-            "very_slow_brutforce": false
+            "very_slow_bruteforce": false
         }
     },
     "172.16.0.1": {
@@ -77,7 +77,7 @@
             "slow_bruteforce": false,
             "multiple_failed_login": true,
             "high_risk_alert": true,
-            "very_slow_brutforce": false
+            "very_slow_bruteforce": false
         }
     },
     "192.168.100.10": {
@@ -89,122 +89,17 @@
             "2026-05-25T10:00:00",
             "2026-05-25T10:15:00",
             "2026-05-25T10:30:00",
-            "2026-05-25T10:45:00",
-            "2026-05-25T11:00:00",
-            "2026-05-25T11:15:00"
+            "2026-05-25T10:45:00"
         ],
-        "risk_score": 130,
-        "attempt_count": 11,
-        "last_seen": "2026-05-25T11:15:00",
-        "last_attempt_time": "2026-05-25T11:15:00",
+        "risk_score": 110,
+        "attempt_count": 9,
+        "last_seen": "2026-05-25T10:45:00",
+        "last_attempt_time": "2026-05-25T10:45:00",
         "alerts": {
             "slow_bruteforce": true,
             "multiple_failed_login": false,
-            "high_risk_alert": true,
-            "very_slow_brutforce": false
-        }
-    },
-    "192.168.1.50": {
-        "failed_logins": [],
-        "risk_score": 0,
-        "attempt_count": 0,
-        "last_seen": "2026-05-25T12:00:00",
-        "last_attempt_time": null,
-        "alerts": {
-            "slow_bruteforce": false,
-            "multiple_failed_login": false,
             "high_risk_alert": false,
             "very_slow_bruteforce": false
-        }
-    },
-    "192.168.1.51": {
-        "failed_logins": [],
-        "risk_score": 0,
-        "attempt_count": 0,
-        "last_seen": "2026-05-25T12:05:00",
-        "last_attempt_time": null,
-        "alerts": {
-            "slow_bruteforce": false,
-            "multiple_failed_login": false,
-            "high_risk_alert": false,
-            "very_slow_bruteforce": false
-        }
-    },
-    "192.168.1.52": {
-        "failed_logins": [],
-        "risk_score": 0,
-        "attempt_count": 0,
-        "last_seen": "2026-05-25T12:10:00",
-        "last_attempt_time": null,
-        "alerts": {
-            "slow_bruteforce": false,
-            "multiple_failed_login": false,
-            "high_risk_alert": false,
-            "very_slow_bruteforce": false
-        }
-    },
-    "192.168.1.53": {
-        "failed_logins": [],
-        "risk_score": 0,
-        "attempt_count": 0,
-        "last_seen": "2026-05-25T12:15:00",
-        "last_attempt_time": null,
-        "alerts": {
-            "slow_bruteforce": false,
-            "multiple_failed_login": false,
-            "high_risk_alert": false,
-            "very_slow_bruteforce": false
-        }
-    },
-    "192.168.1.54": {
-        "failed_logins": [],
-        "risk_score": 0,
-        "attempt_count": 0,
-        "last_seen": "2026-05-25T12:20:00",
-        "last_attempt_time": null,
-        "alerts": {
-            "slow_bruteforce": false,
-            "multiple_failed_login": false,
-            "high_risk_alert": false,
-            "very_slow_bruteforce": false
-        }
-    },
-    "192.168.50.10": {
-        "failed_logins": [
-            "2026-05-25T13:00:00",
-            "2026-05-25T13:01:00",
-            "2026-05-25T13:02:00",
-            "2026-05-25T13:03:00",
-            "2026-05-25T13:04:00"
-        ],
-        "risk_score": 210,
-        "attempt_count": 6,
-        "last_seen": "2026-05-25T13:04:00",
-        "last_attempt_time": "2026-05-25T13:04:00",
-        "alerts": {
-            "slow_bruteforce": false,
-            "multiple_failed_login": true,
-            "high_risk_alert": true,
-            "very_slow_brutforce": false
-        }
-    },
-    "10.10.10.10": {
-        "failed_logins": [
-            "2026-05-25T14:00:00",
-            "2026-05-25T14:30:00",
-            "2026-05-25T15:00:00",
-            "2026-05-25T15:30:00",
-            "2026-05-25T16:00:00"
-        ],
-        "risk_score": 50,
-        "attempt_count": 5,
-        "last_seen": "2026-05-25T16:00:00",
-        "last_attempt_time": "2026-05-25T16:00:00",
-        "alerts": {
-            "slow_bruteforce": false,
-            "multiple_failed_login": false,
-            "high_risk_alert": false,
-            "very_slow_brutforce": false
         }
     }
 }
