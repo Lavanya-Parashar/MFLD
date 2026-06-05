@@ -1,7 +1,6 @@
 {
-    "host": "localhost",
+    "host": "192.168.199.182",
     "port": 9200,
-    "username": "admin",
-    "password": "admin",
-    "index_name": "siem-anomalies"
+    "username": "network",
+    "password": "f!rew@11"
 }

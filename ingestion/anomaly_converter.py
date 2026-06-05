@@ -3,26 +3,42 @@ import time
 
 class AnomalyConverter:
 
+    #def normalize_score(self, risk_score):
+
+        #if risk_score <= 100:
+            #return risk_score
+
+        #return min(
+            #round(risk_score / 3),
+            #100
+        #)
+    
     def normalize_score(self, risk_score):
 
         if risk_score >= 100:
             return 100
 
         return risk_score
+    
+    def calculate_severity(self, score):
 
-    def normalize_severity(self, severity):
+        score = self.normalize_score(score)
 
-        mapping = {
-            "low": "Low",
-            "medium": "Medium",
-            "high": "High",
-            "critical": "Critical"
-        }
+        if score <= 20:
+            return "Informational"
 
-        return mapping.get(
-            severity.lower(),
-            "Medium"
-        )
+        elif score <= 40:
+            return "Low"
+
+        elif score <= 60:
+            return "Medium"
+
+        elif score <= 80:
+            return "High"
+
+        else:
+            return "Critical"
+
 
     def convert(self, alert):
 
@@ -71,8 +87,8 @@ class AnomalyConverter:
                 ),
 
             "anomaly_severity":
-                self.normalize_severity(
-                    alert["severity"]
+                self.calculate_severity(
+                    alert["risk_score"]
                 ),
 
             "anomaly_score":
@@ -88,12 +104,12 @@ class AnomalyConverter:
 
             "entity_name":
                 alert["source_ip"],
-
+            
             "expected_behaviour":
-                "Low number of failed logins.",
+                "Failed authentication activity remains within normal operational thresholds.",
 
             "observed_behaviour":
-                f"{alert['count']} failed login attempts observed.",
+                f"{alert['count']} failed authentication attempts exceeded the configured threshold for this detection rule.",
 
             "context_info": {
 
@@ -107,7 +123,9 @@ class AnomalyConverter:
                     alert["alert_type"],
 
                 "severity":
-                    alert["severity"],
+                    self.calculate_severity(
+                        alert["risk_score"]
+                    ),
 
                 "risk_score":
                     alert["risk_score"]
@@ -115,6 +133,7 @@ class AnomalyConverter:
 
             "timestamp_detected":
                 int(time.time() * 1000)
+
         }
 
         return anomaly

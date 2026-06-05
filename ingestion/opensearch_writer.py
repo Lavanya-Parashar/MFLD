@@ -1,5 +1,6 @@
 import json
 
+from datetime import datetime
 from opensearchpy import OpenSearch
 
 
@@ -12,8 +13,6 @@ class OpenSearchWriter:
         ) as f:
 
             config = json.load(f)
-
-        self.index_name = config["index_name"]
 
         self.client = OpenSearch(
             hosts=[{
@@ -28,18 +27,31 @@ class OpenSearchWriter:
             verify_certs=False
         )
 
+    def get_index_name(self):
+
+        today = datetime.now().strftime(
+            "%Y.%m.%d"
+        )
+
+        return (
+            f"siem-anomalies-{today}"
+        )
+
     def send(self, anomaly):
 
         try:
 
+            index_name = self.get_index_name()
+
             response = self.client.index(
-                index=self.index_name,
+                index=index_name,
                 body=anomaly
             )
 
             print(
                 f"\nOpenSearch Success: "
-                f"{response['_id']}"
+                f"Index = {index_name}, "
+                f"ID = {response['_id']}"
             )
 
         except Exception as e:
